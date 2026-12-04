@@ -1,0 +1,83 @@
+[
+  {
+    "id": "dev-01",
+    "topic": "interval of convergence",
+    "problem": "Find the interval of convergence of sum from n=1 to infinity of x^n/n.",
+    "student_steps": [
+      "The absolute ratio of consecutive terms is |x|*n/(n+1) for x != 0.",
+      "The limit is |x|, so the radius is 1.",
+      "Therefore the interval of convergence is (-1, 1)."
+    ],
+    "expected": {
+      "verdict": "incorrect",
+      "first_error_step": 3,
+      "explanation": "The ratio test gives no conclusion at either endpoint. At x = -1 the series converges by the alternating series test.",
+      "corrected_answer": "[-1, 1)"
+    }
+  },
+  {
+    "id": "dev-02",
+    "topic": "Taylor series coefficients",
+    "problem": "Find the Taylor series of 1/x centered at x = 2.",
+    "student_steps": [
+      "For f(x) = 1/x, the nth derivative at 2 is (-1)^n*n!/2^(n+1).",
+      "So the nth Taylor coefficient is (-1)^n/2^(n+1).",
+      "The Taylor series is sum from n=0 to infinity of (-1)^n*x^n/2^(n+1)."
+    ],
+    "expected": {
+      "verdict": "incorrect",
+      "first_error_step": 3,
+      "explanation": "The expansion is centered at 2, so each power must be (x-2)^n.",
+      "corrected_answer": "Sum from n=0 to infinity of (-1)^n*(x-2)^n/2^(n+1)."
+    }
+  },
+  {
+    "id": "dev-03",
+    "topic": "Taylor series coefficients",
+    "problem": "Find the coefficient of x^4 in the Maclaurin series of exp(2x).",
+    "student_steps": [
+      "The fourth derivative of exp(2x) is 16*exp(2x).",
+      "The fourth derivative at 0 is 16.",
+      "Therefore the coefficient of x^4 is 16."
+    ],
+    "expected": {
+      "verdict": "incorrect",
+      "first_error_step": 3,
+      "explanation": "The coefficient is the fourth derivative at 0 divided by 4!.",
+      "corrected_answer": "2/3"
+    }
+  },
+  {
+    "id": "dev-04",
+    "topic": "interval of convergence",
+    "problem": "Find the interval of convergence of sum from n=1 to infinity of (x-3)^n/(4^n*n^2).",
+    "student_steps": [
+      "The absolute ratio tends to |x-3|/4 for x != 3.",
+      "This gives convergence in (-1, 7) and divergence for x < -1 or x > 7.",
+      "At x = -1 I get sum (-1)^n/n^2, and at x = 7 I get sum 1/n^2. Both converge absolutely.",
+      "The interval is [-1, 7]."
+    ],
+    "expected": {
+      "verdict": "correct",
+      "first_error_step": null,
+      "explanation": "The ratio test locates the interior and the absolute endpoint series are both convergent p-series.",
+      "corrected_answer": "[-1, 7]"
+    }
+  },
+  {
+    "id": "dev-05",
+    "topic": "interval of convergence",
+    "problem": "Find the interval of convergence of sum from n=1 to infinity of (x+1)^n/(5^n*n).",
+    "student_steps": [
+      "The radius is 5, so the interior is (-6, 4).",
+      "At x = -6 I get the alternating harmonic series. At x = 4 I get the harmonic series.",
+      "My final interval is [cropped from the submitted image]."
+    ],
+    "expected": {
+      "verdict": "insufficient_information",
+      "first_error_step": null,
+      "explanation": "The visible steps are valid, but the student's claimed interval is missing and cannot be checked.",
+      "corrected_answer": "[-6, 4)"
+    }
+  }
+]

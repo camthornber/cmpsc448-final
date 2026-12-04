@@ -1,0 +1,388 @@
+[
+  {
+    "id": "test-01",
+    "topic": "interval of convergence",
+    "problem": "Find the interval of convergence of sum from n=1 to infinity of ((x+4)/2)^n/sqrt(n).",
+    "student_steps": [
+      "The absolute ratio tends to |x+4|/2 away from x = -4, so the interior is (-6, -2).",
+      "At x = -6 this is an alternating series with magnitudes 1/sqrt(n), decreasing to zero, so it converges.",
+      "At x = -2 it is the divergent p-series with p = 1/2.",
+      "The interval is [-6, -2)."
+    ],
+    "expected": {
+      "verdict": "correct",
+      "first_error_step": null,
+      "explanation": "The student correctly distinguishes the alternating endpoint from the positive p-series endpoint.",
+      "corrected_answer": "[-6, -2)"
+    }
+  },
+  {
+    "id": "test-02",
+    "topic": "Taylor series coefficients",
+    "problem": "Find the coefficient of (x-1)^3 in the Taylor series of 1/(3-x) centered at 1.",
+    "student_steps": [
+      "Set h = x-1, so 1/(3-x) = 1/(2-h).",
+      "I rewrite this as (1/2)*1/(1-h).",
+      "Using the geometric series, the coefficient of h^3 is 1/2."
+    ],
+    "expected": {
+      "verdict": "incorrect",
+      "first_error_step": 2,
+      "explanation": "Factoring out 2 from 2-h leaves 1-h/2, so the geometric ratio is h/2.",
+      "corrected_answer": "1/16"
+    }
+  },
+  {
+    "id": "test-03",
+    "topic": "Taylor series coefficients",
+    "problem": "Find the coefficient of x^5 in the Maclaurin series of cos(x).",
+    "student_steps": [
+      "The derivatives starting at order 0 cycle through cos(x), -sin(x), -cos(x), sin(x), then repeat.",
+      "The fifth derivative at zero is cos(0) = 1.",
+      "The coefficient is 1/5!."
+    ],
+    "expected": {
+      "verdict": "incorrect",
+      "first_error_step": 2,
+      "explanation": "The fifth derivative is -sin(x), which is zero at x = 0.",
+      "corrected_answer": "0"
+    }
+  },
+  {
+    "id": "test-04",
+    "topic": "Taylor series coefficients",
+    "problem": "Find the coefficient of x^3 in the Maclaurin series for x^2*exp(x).",
+    "student_steps": [
+      "The Maclaurin series for exp(x) is 1 + x + x^2/2! + x^3/3! + ... .",
+      "Multiplying by x^2 gives x^2 + x^3 + x^4/2! + x^5/3! + ... .",
+      "The coefficient of x^3 is 1/3!."
+    ],
+    "expected": {
+      "verdict": "incorrect",
+      "first_error_step": 3,
+      "explanation": "The x^3 term comes from multiplying x^2 by x. Its coefficient is 1.",
+      "corrected_answer": "1"
+    }
+  },
+  {
+    "id": "test-05",
+    "topic": "Taylor series coefficients",
+    "problem": "Find the coefficient of (x-2)^4 in the Taylor series of x^2*ln(x) centered at 2.",
+    "student_steps": [
+      "Let h = x-2. Then ln(2+h) starts ln(2) + h/2 - h^2/8 + h^3/24 - h^4/64.",
+      "Multiply by (2+h)^2 = 4 + 4h + h^2.",
+      "The coefficient of h^4 is 4*(-1/64) + 4*(1/24) + 1*(-1/8) = -1/48."
+    ],
+    "expected": {
+      "verdict": "correct",
+      "first_error_step": null,
+      "explanation": "The three products contributing to h^4 are correct and their sum is -1/48.",
+      "corrected_answer": "-1/48"
+    }
+  },
+  {
+    "id": "test-06",
+    "topic": "interval of convergence",
+    "problem": "Find the interval of convergence of sum from n=1 to infinity of (-1)^(n-1)*(x-2)^n/(3^n*n).",
+    "student_steps": [
+      "The absolute ratio has limit |x-2|/3 away from the center. The interior is (-1, 5).",
+      "At x = -1 the terms are -1/n, so the series diverges.",
+      "At x = 5 the terms are (-1)^(n-1)/n, so it converges by the alternating series test.",
+      "The interval is (-1, 5]."
+    ],
+    "expected": {
+      "verdict": "correct",
+      "first_error_step": null,
+      "explanation": "The endpoint substitutions and convergence tests give exactly the claimed interval.",
+      "corrected_answer": "(-1, 5]"
+    }
+  },
+  {
+    "id": "test-07",
+    "topic": "radius of convergence",
+    "problem": "Find the radius of convergence of sum from n=0 to infinity of (n+1)*(x-8)^n/9^n.",
+    "student_steps": [
+      "The center is x = 8.",
+      "The ratio calculation is on an omitted page.",
+      "My radius is [answer box cut off]."
+    ],
+    "expected": {
+      "verdict": "insufficient_information",
+      "first_error_step": null,
+      "explanation": "The stated center is correct, but the student's calculation and claimed radius are missing.",
+      "corrected_answer": "R = 9"
+    }
+  },
+  {
+    "id": "test-08",
+    "topic": "radius of convergence",
+    "problem": "Find the radius of convergence of sum from n=1 to infinity of (n^4/7^n)*(x-2)^n.",
+    "student_steps": [
+      "The nth root of the absolute term is n^(4/n)*|x-2|/7.",
+      "Since n grows without bound, n^(4/n) also tends to infinity.",
+      "So the radius is 0."
+    ],
+    "expected": {
+      "verdict": "incorrect",
+      "first_error_step": 2,
+      "explanation": "n^(4/n) = exp(4*ln(n)/n) tends to 1, so the limiting nth root is |x-2|/7.",
+      "corrected_answer": "R = 7"
+    }
+  },
+  {
+    "id": "test-09",
+    "topic": "radius of convergence",
+    "problem": "Find the radius of convergence of sum from n=1 to infinity of (x-1)^n/(3^n*n!).",
+    "student_steps": [
+      "For x != 1, the absolute ratio is |x-1|/(3*(n+1)).",
+      "As n tends to infinity, this ratio tends to |x-1|/3.",
+      "The radius is 3."
+    ],
+    "expected": {
+      "verdict": "incorrect",
+      "first_error_step": 2,
+      "explanation": "The denominator grows without bound, so the ratio tends to zero for every fixed x away from the center. The series also converges at the center.",
+      "corrected_answer": "R = infinity"
+    }
+  },
+  {
+    "id": "test-10",
+    "topic": "Taylor series coefficients",
+    "problem": "Suppose f''(a) = -6. Find the coefficient of (x-a)^[exponent missing from the problem scan] in the Taylor series at a.",
+    "student_steps": [
+      "The coefficient of (x-a)^2 would be f''(a)/2! = -3.",
+      "I use -3 as my answer."
+    ],
+    "expected": {
+      "verdict": "insufficient_information",
+      "first_error_step": null,
+      "explanation": "The coefficient of the square term is correct, but the requested exponent is missing. Without it, the submitted answer cannot be verified.",
+      "corrected_answer": null
+    }
+  },
+  {
+    "id": "test-11",
+    "topic": "Taylor series coefficients",
+    "problem": "Find the coefficient of x^4 in the Maclaurin series for ln(1+2x).",
+    "student_steps": [
+      "I use ln(1+u) = u - u^2/2 + u^3/3 - u^4/4 + ... near u = 0.",
+      "I substitute u = 2x.",
+      "The coefficient of x^4 is [the handwritten value is illegible]."
+    ],
+    "expected": {
+      "verdict": "insufficient_information",
+      "first_error_step": null,
+      "explanation": "The setup is correct, but the student coefficient is unreadable.",
+      "corrected_answer": "-4"
+    }
+  },
+  {
+    "id": "test-12",
+    "topic": "interval of convergence",
+    "problem": "Find the interval of convergence of sum from n=1 to infinity of (x-7)^n/(6^n*n^2).",
+    "student_steps": [
+      "The ratio-test limit is |x-7|/6, so the interior is (1, 13).",
+      "The endpoint calculations and final interval are on the reverse side, which was not uploaded."
+    ],
+    "expected": {
+      "verdict": "insufficient_information",
+      "first_error_step": null,
+      "explanation": "The visible interior is correct, but the student's endpoint decisions and final interval are unavailable.",
+      "corrected_answer": "[1, 13]"
+    }
+  },
+  {
+    "id": "test-13",
+    "topic": "radius of convergence",
+    "problem": "Find the radius of convergence of sum from n=0 to infinity of (x+2)^n/n!.",
+    "student_steps": [
+      "For x != -2, the absolute ratio is |x+2|/(n+1).",
+      "The limit is zero for every fixed x. At x = -2 only the constant term remains.",
+      "So R = infinity."
+    ],
+    "expected": {
+      "verdict": "correct",
+      "first_error_step": null,
+      "explanation": "The ratio tends to zero at every noncentral point and the series also converges at its center.",
+      "corrected_answer": "R = infinity"
+    }
+  },
+  {
+    "id": "test-14",
+    "topic": "radius of convergence",
+    "problem": "Find the radius of convergence of sum from n=1 to infinity of (4^n/n^2)*(x-1)^n.",
+    "student_steps": [
+      "For x != 1, the absolute ratio is 4*|x-1|*n^2/(n+1)^2.",
+      "The limit is 4*|x-1|.",
+      "Therefore the radius is 4."
+    ],
+    "expected": {
+      "verdict": "incorrect",
+      "first_error_step": 3,
+      "explanation": "The convergence inequality is 4*|x-1| < 1, so the radius is the reciprocal of 4.",
+      "corrected_answer": "R = 1/4"
+    }
+  },
+  {
+    "id": "test-15",
+    "topic": "interval of convergence",
+    "problem": "Find the interval of convergence of sum from n=1 to infinity of (-1)^n*(x-4)^n/(2^n*sqrt(n)).",
+    "student_steps": [
+      "The ratio test gives radius 2 and interior (2, 6).",
+      "At x = 2 the two sign factors multiply to +1, giving sum 1/sqrt(n), which diverges.",
+      "At x = 6 the series also diverges, since the absolute values form the same divergent p-series.",
+      "The interval is (2, 6)."
+    ],
+    "expected": {
+      "verdict": "incorrect",
+      "first_error_step": 3,
+      "explanation": "At x = 6 the terms are (-1)^n/sqrt(n). The absolute series diverges, but the alternating series converges.",
+      "corrected_answer": "(2, 6]"
+    }
+  },
+  {
+    "id": "test-16",
+    "topic": "radius of convergence",
+    "problem": "Find the radius of convergence of sum from n=1 to infinity of ((2n+1)/(3n+2))^n*(x+1)^n.",
+    "student_steps": [
+      "The nth root of the absolute nth term is ((2n+1)/(3n+2))*|x+1|.",
+      "As n tends to infinity this approaches (3/2)*|x+1|.",
+      "Solving (3/2)*|x+1| < 1 gives R = 2/3."
+    ],
+    "expected": {
+      "verdict": "incorrect",
+      "first_error_step": 2,
+      "explanation": "The leading-coefficient ratio is 2/3, so the limiting nth root is (2/3)*|x+1|.",
+      "corrected_answer": "R = 3/2"
+    }
+  },
+  {
+    "id": "test-17",
+    "topic": "interval of convergence",
+    "problem": "Find the interval of convergence of sum from n=1 to infinity of (x+3)^n/(2^n*n).",
+    "student_steps": [
+      "The radius is 2, giving the interior (-5, -1).",
+      "At x = -5 the alternating harmonic series converges.",
+      "At x = -1, the series sum 1/n converges because 1/n tends to zero.",
+      "The interval is [-5, -1]."
+    ],
+    "expected": {
+      "verdict": "incorrect",
+      "first_error_step": 3,
+      "explanation": "Terms tending to zero are necessary for convergence, but the harmonic series diverges.",
+      "corrected_answer": "[-5, -1)"
+    }
+  },
+  {
+    "id": "test-18",
+    "topic": "interval of convergence",
+    "problem": "Find the interval of convergence of sum from n=1 to infinity of (x+2)^n/(n*3^n).",
+    "student_steps": [
+      "The absolute ratio tends to |x+2|/3 away from the center.",
+      "The inequality |x+2| < 3 gives -1 < x < 5.",
+      "At x = -1 the series converges, and at x = 5 the terms do not approach zero.",
+      "So the interval is [-1, 5)."
+    ],
+    "expected": {
+      "verdict": "incorrect",
+      "first_error_step": 2,
+      "explanation": "Solving -3 < x+2 < 3 gives -5 < x < 1. The endpoints of that interior give the alternating harmonic and harmonic series.",
+      "corrected_answer": "[-5, 1)"
+    }
+  },
+  {
+    "id": "test-19",
+    "topic": "Taylor series coefficients",
+    "problem": "Find the coefficient of (x-1)^3 in the Taylor series of ln(x) at x = 1.",
+    "student_steps": [
+      "f'(x) = 1/x, f''(x) = -1/x^2, and f'''(x) = 2/x^3.",
+      "Then f'''(1) = 2, so the coefficient is 2/3! = 1/3."
+    ],
+    "expected": {
+      "verdict": "correct",
+      "first_error_step": null,
+      "explanation": "The third derivative and factorial normalization are both correct.",
+      "corrected_answer": "1/3"
+    }
+  },
+  {
+    "id": "test-20",
+    "topic": "radius of convergence",
+    "problem": "Find the radius of convergence of sum from n=1 to infinity of n!*(x-5)^n.",
+    "student_steps": [
+      "For x != 5, the absolute ratio of consecutive terms is (n+1)*|x-5|.",
+      "This goes to infinity for x != 5, so the series diverges there. At x = 5 the terms are all zero.",
+      "The radius is 0."
+    ],
+    "expected": {
+      "verdict": "correct",
+      "first_error_step": null,
+      "explanation": "The factorial forces divergence at every noncentral point.",
+      "corrected_answer": "R = 0"
+    }
+  },
+  {
+    "id": "test-21",
+    "topic": "Taylor series coefficients",
+    "problem": "Find the coefficient of (x-3)^2 in the Taylor expansion of sqrt(x) at 3.",
+    "student_steps": [
+      "f'(x) = 1/(2*sqrt(x)).",
+      "f''(x) = 1/(4*x^(3/2)).",
+      "Divide f''(3) by 2! to get 1/(8*3^(3/2))."
+    ],
+    "expected": {
+      "verdict": "incorrect",
+      "first_error_step": 2,
+      "explanation": "Differentiating (1/2)*x^(-1/2) introduces a negative sign.",
+      "corrected_answer": "-1/(8*3^(3/2))"
+    }
+  },
+  {
+    "id": "test-22",
+    "topic": "Taylor series coefficients",
+    "problem": "Find the coefficient of x^6 in the Maclaurin series for sin(x^2).",
+    "student_steps": [
+      "The Maclaurin series of sin(u) starts u - u^3/3! + u^5/5!.",
+      "Substituting u = x^2 gives x^2 - x^6/3! + x^10/5! as the first three terms.",
+      "The coefficient of x^6 is -1/6."
+    ],
+    "expected": {
+      "verdict": "correct",
+      "first_error_step": null,
+      "explanation": "Substitution doubles each exponent, so the cubic term of sin(u) supplies x^6.",
+      "corrected_answer": "-1/6"
+    }
+  },
+  {
+    "id": "test-23",
+    "topic": "interval of convergence",
+    "problem": "Find the interval of convergence of sum from n=1 to infinity of n*((x-1)/6)^n.",
+    "student_steps": [
+      "The limiting absolute ratio is |x-1|/6 away from the center, so the interior is (-5, 7).",
+      "At x = -5 and x = 7, the terms are n*(-1)^n and n, respectively.",
+      "Neither endpoint series has terms approaching zero. The interval is (-5, 7)."
+    ],
+    "expected": {
+      "verdict": "correct",
+      "first_error_step": null,
+      "explanation": "The term test excludes both endpoints.",
+      "corrected_answer": "(-5, 7)"
+    }
+  },
+  {
+    "id": "test-24",
+    "topic": "interval of convergence",
+    "problem": "Find the interval of convergence of sum from n=1 to infinity of (x-5)^n/(2^n*n^3).",
+    "student_steps": [
+      "The absolute ratio tends to |x-5|/2 away from the center.",
+      "The radius is 2 and the interior is (3, 7).",
+      "The ratio test gives 1 at either endpoint, so both endpoints diverge. My interval is (3, 7)."
+    ],
+    "expected": {
+      "verdict": "incorrect",
+      "first_error_step": 3,
+      "explanation": "A ratio limit of 1 is inconclusive. Both endpoints converge absolutely since the magnitudes are 1/n^3.",
+      "corrected_answer": "[3, 7]"
+    }
+  }
+]
